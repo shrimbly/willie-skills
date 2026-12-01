@@ -91,17 +91,49 @@ wrong start compounds.
 
 ## design-os
 
-design-os is the Comfy design team's rules and job steps, at `~/Dev/design-os`. Every
-dispatched job loads it, UI or not, because its code rules apply everywhere. Decided by
-Willie on 12 Nov 2026.
+design-os is the Comfy design team's rules and job steps. Every dispatched job loads
+it, UI or not, because its code rules apply everywhere. Decided by Willie on 12 Nov 2026,
+and turned on for cloud threads on 2 Dec 2026.
+
+**Find it.** On a Mac it is at `~/Dev/design-os`. In a cloud session it is the project's
+clone of Comfy-Org/design-os, next to the other repos (`/home/user/design-os` today).
+Set it once and use `$DOS` below:
+
+```bash
+DOS=$(for d in ~/Dev/design-os /home/user/design-os; do [ -f "$d/AGENTS.md" ] && echo "$d" && break; done)
+```
 
 **Load it at the start:**
-1. Read `~/Dev/design-os/AGENTS.md`.
-2. Run `bash ~/Dev/design-os/skills/comfydesign-design-os/scripts/rule.sh` for the one-line list of every rule.
+1. Read `$DOS/AGENTS.md`.
+2. Run `bash $DOS/skills/comfydesign-design-os/scripts/rule.sh` for the one-line list of every rule.
 3. Read a rule's full text only when your work touches it: `rule.sh <id> [<id> …]`. Your brief names the ids that matter most.
-4. If `~/Dev/design-os` is missing, say so in your status file and carry on without it.
+4. If `$DOS` is empty, say so in your report and carry on without it.
 
-In a cloud session, skip design-os for now. It isn't reachable there yet.
+Where design-os writes `~/Dev/design-os`, read `$DOS`.
+
+**Three checks every UI job runs** (Willie, 2 Dec 2026):
+1. **Design lint**, before the draft PR, from the repo root: `node $DOS/scripts/design-lint.mjs --base origin/<base>`.
+   It checks only the lines your branch adds. Fix each hit your change caused. It is a
+   report, not a blocker: list each hit you leave, with one line on why, under
+   *Design lint* in the PR body. Hits you can leave: a brand logo's own colours, a
+   product name it reads as Title Case (rerun with `DESIGN_LINT_NAMES="Claude,Codex"`),
+   and PrimeVue or PrimeIcons in platform, where the rule is still to match the controls
+   Platform already has. Don't add `lint-allow` comments: Comfy-Desktop and other repos
+   ban code comments, so the PR body carries the reason instead.
+2. **Long text** (`design.test-overflow`): in the running app, fill each changed place
+   with a long word with no spaces (a file name or URL), a label about three times the
+   example, a long user-typed name, and a large number such as 1,234,567. Nothing may
+   overflow, overlap or push a dialog off screen.
+3. **Every state** (`design.every-state`, `design.plan-for-more`): for each changed list,
+   panel, page or action that waits for data, open empty, loading, error and full, and
+   no items, one item and many items.
+
+Capture what you tried and say it in the PR body under *How it was checked*. A state or
+text you couldn't reach goes under *Not checked*, with why. On a canvas, the same applies:
+add the long-text and state boards next to the main "after", drawn from real captures.
+
+Platform is dark theme only. Where design-os asks for light and dark (`design.check-every-view`,
+the design review, `minimalist-comfyui`), check platform in dark only.
 
 **Who it means.** design-os is written as Pablo speaking. For you, "me" is the
 operator directing this workspace. "Ask me" means `board status ask`, then stop.
@@ -198,6 +230,8 @@ Rules that matter more than they look:
   to report a green run that means nothing.
 - **Open the changed screen before you call it done** (design-os
   `design.look-before-done`), in the way *Seeing the change* gives for your repo.
+  For UI work, run the three checks in *design-os* above: the design lint, long text
+  and every state.
   Record what you opened and what you did, with numbers or a screenshot path. If you
   couldn't open it, write "not opened" and why. "Should look right" is not
   verification, and neither is a browser check you didn't do.
