@@ -337,6 +337,11 @@ The PR body says what changed, why, how it was verified, and what a reviewer sho
 look at hardest — with screenshots for anything visual. Open it as a **draft**; the
 operator marks it ready. Request reviewers only when the brief names them *and* says to.
 
+**Captures go in the body every time, unasked.** Follow `reference/captures.md`: save
+them, run `scripts/publish-captures.sh`, and embed the URLs it prints. It runs in the
+cloud with no Mac, no Remote Control and no gist. A visual PR with no images in its
+body is not finished.
+
 **The `cursor-review` label.** The review runs only when the label is *added*, not on
 later pushes, so it reviews whichever commit was there at that moment.
 - Open the PR with the label. That's the early review.

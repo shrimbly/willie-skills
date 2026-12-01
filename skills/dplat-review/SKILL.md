@@ -1,6 +1,6 @@
 ---
 name: dplat-review
-description: "Post a review request for one or more pull requests to Vinh in the #epd-comfy-platform-code-reviews Slack channel, in the channel's convention, with the PR link, the Linear ticket link, and a preview link pointing at the page the change affects. Waits for the automated Cursor review and clears its findings before the PR is marked ready and before anything is posted. Assigns the PR to Vinh, tags him in the post, watches the PR, and after review fixes reassigns him and bumps the Slack thread. For ComfyUI_frontend PRs use fe-review instead. Use when asked to \"ask for review\", \"post to the code reviews channel\", \"send this PR for review\", \"/dplat-review PR-or-ticket\", or after opening a dev-platform PR that needs a reviewer."
+description: "Post a review request for one or more pull requests to Vinh in the #epd-comfy-platform-code-reviews Slack channel, in the channel's convention, with the PR link, the Linear ticket link, a preview link pointing at the page the change affects, and screenshots of the change. Waits for the automated Cursor review and clears its findings before the PR is marked ready and before anything is posted. Assigns the PR to Vinh, tags him in the post, watches the PR, and after review fixes reassigns him and bumps the Slack thread. For ComfyUI_frontend PRs use fe-review instead. Use when asked to \"ask for review\", \"post to the code reviews channel\", \"send this PR for review\", \"/dplat-review PR-or-ticket\", or after opening a dev-platform PR that needs a reviewer."
 ---
 
 # dplat-review
@@ -46,6 +46,14 @@ The preview base is the deployment root. Point the link at the page the change i
 Verify the link returns 200 with `curl -s -o /dev/null -w "%{http_code}"` before posting. A protected preview's login page counts as fine.
 
 Add a line `Preview: <url> (how to see it)` after the PTAL line.
+
+## 3b. Attach the captures, every time
+
+A preview link is not a picture. Every post about a visual change carries the captures, unasked.
+
+- Pull them from the PR body: `${CLAUDE_SKILL_DIR}/../superset-implementer/scripts/fetch-pr-captures.sh <repo> <n> <out dir>`.
+- The body has none and the change is visual: take them, publish them into the PR body, then attach them. `${CLAUDE_SKILL_DIR}/../superset-implementer/reference/captures.md` has every step.
+- Never ask the user for a screenshot. A backend-only PR with nothing to see needs none.
 
 ## 4. Reviewer: Vinh
 
@@ -99,7 +107,10 @@ Asking for review means the PR is ready for review. If the PR is a draft, run `g
 
 ## 7. Send
 
-The user asking for this skill counts as approval to post. Send one `slack_send_message` per PR to `C0C0MGTE78F`, then report each message link back in one line per PR. If the user asked to preview first, use `slack_send_message_draft` instead.
+The user asking for this skill counts as approval to post. One post per PR to `C0C0MGTE78F`, then report each message link back in one line per PR. If the user asked to preview first, use `slack_send_message_draft` instead and upload the images once they confirm.
+
+- **With captures (the normal case):** upload each one with `slack_get_file_upload_url` (exact byte count, `alt_txt` describing the screenshot), send the bytes with `${CLAUDE_SKILL_DIR}/../superset-implementer/scripts/slack-upload.sh '<upload url>' <file>`, then share it with `slack_complete_file_upload` (`channel_id: C0C0MGTE78F`, and the message text as `initial_comment`). The message and the picture land as one post. Share the first image with the text and the rest in its thread (`thread_ts`). Get the post's `ts` with `slack_read_channel` (limit 3). This works from a cloud thread: `files.slack.com` is on the cloud environment's allowed hosts. If the upload still fails, follow "If a step fails" in `${CLAUDE_SKILL_DIR}/../superset-implementer/reference/captures.md`.
+- **Nothing to see** (backend-only): `slack_send_message`.
 
 **Record the post,** so steps 8 and 9 can find its thread later from any session or workspace. Write `<owner>-<name>-<n>.json` (for example `Comfy-Org-platform-1780.json`) to `~/.claude/superset-orchestrator/reviews/` on a Mac, and to `/mnt/project-files/reviews/` in a cloud project thread:
 
