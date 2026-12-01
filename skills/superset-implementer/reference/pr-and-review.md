@@ -55,6 +55,10 @@ EOF
 
 `.git/` is never committed, so a body file there cannot leak into the diff.
 
+The `url` values come from `scripts/publish-captures.sh` (see `reference/captures.md`).
+Never open a visual PR with placeholder or missing images, and never ask the operator
+to upload them.
+
 ```bash
 gh pr create --draft --repo <owner/name> --base <base> \
   --title "polish(runs): denser rows with per-row timing" \

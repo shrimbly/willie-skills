@@ -70,6 +70,7 @@ gate, not after.
 - [ ] Risks are specific: what could break, where, and how someone would notice.
 - [ ] Commit messages in the repo's own style, each one a coherent step.
 - [ ] PR body: what changed, why, how verified, what to look at hardest, screenshots
+      embedded with `scripts/publish-captures.sh` (see `reference/captures.md`)
       for visual work.
 - [ ] PR body reads direct, brief and succinct, per the `simple-english` skill: active
       voice, one fact per sentence, no padding words, no `should`/`may`/`could`,
