@@ -117,9 +117,15 @@ Where design-os writes `~/Dev/design-os`, read `$DOS`.
    report, not a blocker: list each hit you leave, with one line on why, under
    *Design lint* in the PR body. Hits you can leave: a brand logo's own colours, a
    product name it reads as Title Case (rerun with `DESIGN_LINT_NAMES="Claude,Codex"`),
-   and PrimeVue or PrimeIcons in platform, where the rule is still to match the controls
-   Platform already has. Don't add `lint-allow` comments: Comfy-Desktop and other repos
-   ban code comments, so the PR body carries the reason instead.
+   and a PrimeVue component import in platform, where new code still matches the
+   components Platform already has. Don't add `lint-allow` comments: Comfy-Desktop and
+   other repos ban code comments, so the PR body carries the reason instead.
+
+**Icons are Lucide** (Willie, 2 Dec 2026). Every icon your change adds or touches is the
+product's own icon where one exists, else Lucide, never PrimeIcons (`pi pi-*`) or another
+set (`design.one-icon-set`). In platform, Lucide comes through the Iconify Tailwind plugin
+already in `assets/css/main.css`: `<i class="icon-[lucide--trash-2] size-4" aria-hidden="true" />`.
+Swap a PrimeIcon only on a line your change touches; don't sweep old screens.
 2. **Long text** (`design.test-overflow`): in the running app, fill each changed place
    with a long word with no spaces (a file name or URL), a label about three times the
    example, a long user-typed name, and a large number such as 1,234,567. Nothing may
