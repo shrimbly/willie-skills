@@ -44,6 +44,11 @@ gate, not after.
       repo (see *Seeing the change* in SKILL.md): on platform, the Vercel preview;
       on ComfyUI_frontend, a dev server. If you couldn't open it, write "not opened"
       and why.
+- [ ] UI work: the design lint ran against the base branch, each hit is fixed or listed
+      with its reason in the PR body.
+- [ ] UI work: each changed place was tried with long text (a long unbroken word, a label
+      three times the example, a large number) and in every state (empty, loading,
+      error, full; no, one and many items). Anything not reached is under *Not checked*.
 - [ ] Anything with timing (polling, animation, debounce): watched for long enough to
       see the second and third beat, not just the first.
 
