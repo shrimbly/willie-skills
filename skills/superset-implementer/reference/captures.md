@@ -29,6 +29,8 @@ It commits the files to the `claude/pr-captures` branch of the PR's own repo, un
 `pr-captures/<ticket>/`, and prints one line per file: `<name> <url>`. The branch is
 images only. It is never merged and never needs a PR. Several threads can publish at
 once: the script fetches and retries on a rejected push.
+The branch carries a `vercel.json` with `git.deploymentEnabled: false`, so Vercel
+skips it instead of failing a preview build on every push. The script adds it if missing.
 
 The URL is `https://github.com/<repo>/blob/<sha>/pr-captures/<ticket>/<file>?raw=true`.
 It is pinned to the commit, so later publishes never change it. It renders for
