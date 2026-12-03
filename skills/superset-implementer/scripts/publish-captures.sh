@@ -29,6 +29,10 @@ for attempt in 1 2 3 4 5; do
     printf 'Images for pull request bodies and review posts. Not code. Never merge this branch.\n' > "$work/README.md"
     git -C "$work" add README.md
   fi
+  if [ ! -f "$work/vercel.json" ]; then
+    printf '{\n  "$schema": "https://openapi.vercel.sh/vercel.json",\n  "git": {\n    "deploymentEnabled": false\n  }\n}\n' > "$work/vercel.json"
+    git -C "$work" add vercel.json
+  fi
   dest="pr-captures/$slug"
   mkdir -p "$work/$dest"
   for f in "$@"; do cp "$f" "$work/$dest/$(basename "$f")"; done
