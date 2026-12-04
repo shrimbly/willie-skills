@@ -1,8 +1,8 @@
 {
   "name": "willie-skills",
   "displayName": "Willie's Developer Platform skills",
-  "version": "1.6.0",
-  "description": "Review, Cursor review, implementation, feedback triage and watch skills for Comfy-Org Developer Platform work.",
+  "version": "1.7.0",
+  "description": "Review, Cursor review, implementation, feedback triage, QA and watch skills for Comfy-Org Developer Platform work.",
   "author": {
     "name": "Willie"
   },

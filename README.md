@@ -9,6 +9,7 @@ Willie's Claude Code skills for Comfy-Org Developer Platform work, kept in one r
 | `fe-review` | The same for ComfyUI_frontend PRs, to Jaewon in #jaewon-requests. |
 | `cursor-review` | Run the Cursor review bot on a PR and work its findings to clean. |
 | `feedback-triage` | Turn a burst of raw feedback into a reviewed set of tickets, deduped against the tracker and open PRs. |
+| `qayy` | `/qayy`: a QA run with a designer's eye. Writes a test plan, waits for review, runs every case recorded at 1440×900, and publishes a report with findings worst first. Provides `qa-browser.mjs`. |
 | `watch-for-activity` | Watch a PR, its Slack review thread, a CI run or a deploy, and report only real changes. Provides `watch-pr.sh` and `watch-slack.sh`. |
 
 ## How Claude Code finds them
