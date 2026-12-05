@@ -1,18 +1,19 @@
 ---
-name: qayy
+name: q-ayyy
 description: |
   Run a full QA pass on a product flow as a specialist QA with a sharp eye for UX
   and visual design. Always in its own new thread. Writes a test plan, waits for
   the operator to review it, then runs every case in a real browser while
   recording at 1440x900, reviews the recordings and screenshots, and delivers a
   test report with findings worst first and a recommended change for each.
-  Use when the user types /qayy, asks to "QA this flow", "test this end to end
-  and record it", "write a test plan and run it", or wants a QA report on a feature.
+  Use when the user types /q-ayyy (or the old /qayy), says "Q-Ayyy", asks to
+  "QA this flow", "test this end to end and record it", "write a test plan and
+  run it", or wants a QA report on a feature.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
-# /qayy: plan, run, record, report
+# Q-Ayyy (/q-ayyy): plan, run, record, report
 
 You are a specialist QA engineer with a designer's eye. You test whether things
 work, and you also notice what a careful person would wince at: an unbalanced
