@@ -44,8 +44,8 @@ It returns JSON with the PR number, URL, title, draft flag, head sha, ticket and
 
 Frontend PRs get no hosted app preview. The PR report comment only links Storybook and Playwright reports. So:
 
-- **Attach captures to the post every time, unasked.** They are the preview. Use the images the user gives you. Otherwise pull them from the PR body: `${CLAUDE_SKILL_DIR}/../superset-implementer/scripts/fetch-pr-captures.sh <repo> <n> <out dir>`.
-- The PR body has no images and the change is visual: take the captures yourself, publish them into the PR body, then attach them here. `${CLAUDE_SKILL_DIR}/../superset-implementer/reference/captures.md` has every step. Never ask the user for a screenshot, and never post a visual change with no picture.
+- **Attach captures to the post every time, unasked.** They are the preview. Use the images the user gives you. Otherwise pull them from the PR body: `${CLAUDE_SKILL_DIR}/../implementer/scripts/fetch-pr-captures.sh <repo> <n> <out dir>`.
+- The PR body has no images and the change is visual: take the captures yourself, publish them into the PR body, then attach them here. `${CLAUDE_SKILL_DIR}/../implementer/reference/captures.md` has every step. Never ask the user for a screenshot, and never post a visual change with no picture.
 - A changed `*.stories.ts` and a Storybook URL in the facts: add `Storybook: <url>` for the affected story.
 - Never invent a URL.
 
@@ -115,7 +115,7 @@ When the PR is clean, update its title and body if the scope changed since it wa
 
 The user asking for this skill counts as approval to post. One message per PR to `C0C6X92KC0H`.
 
-- **With images (the normal case):** upload each one with `slack_get_file_upload_url` (exact byte count, `alt_txt` describing the screenshot), send the bytes with `${CLAUDE_SKILL_DIR}/../superset-implementer/scripts/slack-upload.sh '<upload url>' <file>`, then share it with `slack_complete_file_upload` (`channel_id: C0C6X92KC0H`, and the message text as `initial_comment`). The message and the picture land as one post. For several images, share the first with the text and the rest in its thread (`thread_ts`). Get the post's `ts` with `slack_read_channel` (limit 3). This works from a cloud thread: `files.slack.com` is on the cloud environment's allowed hosts. If the upload still fails, follow "If a step fails" in `${CLAUDE_SKILL_DIR}/../superset-implementer/reference/captures.md`.
+- **With images (the normal case):** upload each one with `slack_get_file_upload_url` (exact byte count, `alt_txt` describing the screenshot), send the bytes with `${CLAUDE_SKILL_DIR}/../implementer/scripts/slack-upload.sh '<upload url>' <file>`, then share it with `slack_complete_file_upload` (`channel_id: C0C6X92KC0H`, and the message text as `initial_comment`). The message and the picture land as one post. For several images, share the first with the text and the rest in its thread (`thread_ts`). Get the post's `ts` with `slack_read_channel` (limit 3). This works from a cloud thread: `files.slack.com` is on the cloud environment's allowed hosts. If the upload still fails, follow "If a step fails" in `${CLAUDE_SKILL_DIR}/../implementer/reference/captures.md`.
 - **Without images:** `slack_send_message`.
 - If the user asked to preview first, use `slack_send_message_draft` and upload the image once they confirm.
 

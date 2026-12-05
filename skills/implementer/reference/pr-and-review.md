@@ -69,15 +69,15 @@ gh pr create --draft --repo <owner/name> --base <base> \
 Every PR carries the `cursor-review` label — it triggers the repo's automated
 Cursor review. If `gh pr create` refuses the label (it does not exist on that
 repo), run `gh pr edit <n> --add-label cursor-review` and, failing that, say so
-in your status file.
+in your reply.
 
 Title in the repo's own convention — read `git log --oneline -20` and match it.
 Always open it as a draft; the operator marks it ready for review.
 
 ### How the body must read
 
-**Load the `simple-english` skill before you write the body, and follow it.** The
-orchestrator installs it — see `setup.sh`.
+**Load the `simple-english` skill before you write the body, and follow it.** If it
+is not installed, follow the rules below.
 
 The reviewer is the scarcest thing in this workflow. Their capacity, not the number
 of agents, is what caps throughput. A body that takes three minutes to read costs
@@ -118,11 +118,7 @@ The reviewer comes from the brief (or `config.json`'s `repos[].reviewers`). If t
 brief names none, say so in your gate summary and ask — an unassigned PR waits a day
 for nothing. Team handles use `--add-reviewer org/team-slug`.
 
-Then record it:
-
-```bash
-${CLAUDE_SKILL_DIR}/scripts/status.sh pr <n> <url>
-```
+Then reply with the PR link.
 
 ## 4. Reading feedback properly
 
@@ -158,7 +154,7 @@ gh api -X POST "repos/<owner>/<name>/pulls/<n>/comments/<commentId>/replies" \
 - Do not resolve threads. The reviewer resolves; resolving your own reads as
   dismissing the comment.
 - Disagree at most once per thread, with the reason. Then comply, unless it is a
-  correctness or safety problem — those escalate through `status.sh ask`.
+  correctness or safety problem — those you escalate by asking the operator.
 - Never argue about style the repo has already settled.
 
 ## 6. Red CI
@@ -211,16 +207,10 @@ gh api -X POST repos/<owner>/<name>/pulls/<n>/requested_reviewers -f 'reviewers[
 
 Then **bump them in the Slack review thread**. A push alone tells them nothing. For
 dev-platform PRs, follow `dplat-review` step 9: it covers finding the thread, the
-reply's wording, and when not to bump. Then run `status.sh state pr-open` and stop.
+reply's wording, and when not to bump. Then update your checklist and stop.
 
 ## 9. Merge
 
 You never merge. Not `gh pr merge`, not the web UI, not "it's approved and green so
-I'll just land it". The operator merges. When you see it merged:
-
-```bash
-${CLAUDE_SKILL_DIR}/scripts/status.sh state merged "merged as #<n>"
-```
-
-Leave the tree clean and pushed, and leave the workspace alone — the orchestrator
-reaps it.
+I'll just land it". The operator merges. When you see it merged,
+say so in one line and leave the branch clean and pushed.

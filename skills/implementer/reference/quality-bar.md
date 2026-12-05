@@ -36,7 +36,7 @@ gate, not after.
 
 ## Verification you can quote
 
-- [ ] Unit/integration suite: exact counts, recorded in the status file.
+- [ ] Unit/integration suite: exact counts, recorded in the PR body.
 - [ ] Lint: clean, or every remaining warning proven pre-existing on the base branch.
 - [ ] Types: clean, or the baseline diffed against the base branch and quoted.
 - [ ] Anything visual: opened in a real browser, at a real size, and described with

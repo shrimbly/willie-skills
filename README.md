@@ -4,7 +4,7 @@ Willie's Claude Code skills for Comfy-Org Developer Platform work, kept in one r
 
 | Skill | What it does |
 | --- | --- |
-| `superset-implementer` | The contract for an implementation agent: one brief, one branch, one draft PR, then review fixes until merge. |
+| `implementer` | The contract for an implementation agent (was `superset-implementer`): one brief, one branch, one draft PR, then review fixes until merge. |
 | `dplat-review` | Get a platform PR reviewed: facts, Cursor pass, the post to Vinh in #epd-comfy-platform-code-reviews, the watch and the re-review bump. |
 | `fe-review` | The same for ComfyUI_frontend PRs, to Jaewon in #jaewon-requests. |
 | `cursor-review` | Run the Cursor review bot on a PR and work its findings to clean. |
@@ -39,16 +39,14 @@ Skills live in `skills/`, not `.claude/skills`, because claude.ai documents only
 
 The skills used to call their scripts at `~/.claude/skills/<name>/scripts/...`. That path does not exist in a cloud session. They now use `${CLAUDE_SKILL_DIR}/scripts/...`, which Claude Code fills in with the skill's own folder. A skill that calls another skill's script uses `${CLAUDE_SKILL_DIR}/../<other-skill>/scripts/...`, so `dplat-review` and `cursor-review` reach `watch-for-activity/scripts/watch-pr.sh` inside this repo.
 
-The `reference/` files in `superset-implementer` use the same form, but Claude Code only fills the variable in a SKILL.md. When an agent reads it in a reference file, it means the folder that holds `superset-implementer/SKILL.md`.
+The `reference/` files in `implementer` use the same form, but Claude Code only fills the variable in a SKILL.md. When an agent reads it in a reference file, it means the folder that holds `implementer/SKILL.md`.
 
 ## Known gaps
 
 These still assume Willie's Mac. They were left as they are, not rewritten.
 
-- **The `board` CLI.** `superset-implementer` reports status with `board status ...`. The CLI is not in this repo and not in cloud sessions. The skill already says to skip `board status` in a cloud session and let the draft PR be the signal. `scripts/status.sh` is the older script version of the same thing.
-- **superset-orchestrator paths.** Briefs, status files and review records live under `~/.claude/superset-orchestrator/` (`briefs/`, `workspaces/`, `reviews/`). Nothing creates that folder in a cloud session, and nothing syncs it between machines.
-- **Review records.** `dplat-review` and `fe-review` write `<owner>-<name>-<n>.json` when they post, and read it in the follow-up step: on a Mac to `~/.claude/superset-orchestrator/reviews/`, in a cloud project thread to `/mnt/project-files/reviews/`, which outlives the container. A cloud session outside a project has neither, so it searches Slack instead.
-- **design-os.** `superset-implementer` reads `~/Dev/design-os` on a Mac and the project's clone (`/home/user/design-os`) in a cloud session. The project must keep Comfy-Org/design-os attached.
+- **Review records.** `dplat-review` and `fe-review` write `<owner>-<name>-<n>.json` when they post, and read it in the follow-up step: on a Mac to `~/.claude/superset-orchestrator/reviews/` (the old orchestrator's folder, kept so existing records still resolve), in a cloud project thread to `/mnt/project-files/reviews/`, which outlives the container. A cloud session outside a project has neither, so it searches Slack instead.
+- **design-os.** `implementer` reads `~/Dev/design-os` on a Mac and the project's clone (`/home/user/design-os`) in a cloud session. The project must keep Comfy-Org/design-os attached.
 - **Slack and Linear.** The review skills post to Slack and read Linear through connectors. A session without those connectors cannot do those steps.
 - **Slack from a shell.** `watch-pr.sh` and `watch-slack.sh` read a Slack thread only with a token in `SLACK_TOKEN`, through the Web API. Cloud threads have no token and their network blocks `slack.com`, so there they check the thread with the Slack connector when they wake instead (see `watch-for-activity`).
 - **`gh`, `jq`, `curl`.** Every script needs `gh` signed in and `jq` on the PATH; the Slack watch also needs `curl`.
