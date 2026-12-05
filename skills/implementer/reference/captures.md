@@ -7,8 +7,8 @@ ask for a screenshot, tap Allow, or upload anything himself.
 The whole pipeline runs in the cloud container. It needs no Mac, no Remote Control,
 no gist and no human.
 
-The scripts live in `superset-implementer/scripts/`. From fe-review or dplat-review,
-`${CLAUDE_SKILL_DIR}/scripts/` below means `${CLAUDE_SKILL_DIR}/../superset-implementer/scripts/`.
+The scripts live in `implementer/scripts/`. From fe-review or dplat-review,
+`${CLAUDE_SKILL_DIR}/scripts/` below means `${CLAUDE_SKILL_DIR}/../implementer/scripts/`.
 
 ## 1. Save the captures
 
@@ -17,7 +17,7 @@ Name each file for what it shows: `before-<state>.png`, `after-<state>.png`.
 
 - Cloud thread: save to `/mnt/project-files/captures/<ticket>/`, lowercase ticket,
   for example `/mnt/project-files/captures/dplat-5200/`.
-- Mac workspace: save to `.pr-captures/<ticket>/` in the worktree, never committed.
+- Local checkout: save to `.pr-captures/<ticket>/` in the repo, never committed.
 
 ## 2. Host them for the PR body
 
