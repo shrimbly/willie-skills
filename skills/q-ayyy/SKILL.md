@@ -5,12 +5,13 @@ description: |
   and visual design. Always in its own new thread. Writes a test plan, waits for
   the operator to review it, then runs every case in a real browser while
   recording at 1440x900, reviews the recordings and screenshots, and delivers a
-  test report with findings worst first and a recommended change for each.
+  test report with findings worst first, a recommended change for each, and
+  Approve, Ignore and notes on every finding.
   Use when the user types /q-ayyy (or the old /qayy), says "Q-Ayyy", asks to
   "QA this flow", "test this end to end and record it", "write a test plan and
   run it", or wants a QA report on a feature.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Q-Ayyy (/q-ayyy): plan, run, record, report
@@ -145,13 +146,31 @@ Publish the report as an Artifact page. Its shape is in
 pass/fail table, findings worst first with images that open in a large lightbox,
 what you couldn't run and why, what the run created and spent.
 
+**Every finding has Approve, Ignore and a notes box**, saved on the page so you can
+read them back. Build them from `${CLAUDE_SKILL_DIR}/reference/decisions.md`, with
+the ready-made `review.css` and `review.js` in `${CLAUDE_SKILL_DIR}/assets/`. A
+report without them isn't finished.
+
 Fill in the plan's Result column too.
 
-Post the link with a one-line result ("62 of 71 passed, 4 high findings"), and
-ask the operator with a decision card what to do next:
-"Send the findings for dispatch" (recommended), "Send only High and Medium" and "Leave it here".
-Dispatch means sending the findings to the coordinator, asking it to check each
-one against unmerged PRs, existing tickets and work in flight before it starts anything.
+Post the link with a one-line result ("62 of 71 passed, 4 high findings"). Ask the
+operator to answer each finding in the report and to say "done" in the thread,
+because the page doesn't notify you. The report holds the choices, so don't post a
+decision card as well.
+
+When they say they're done, read the answers (decisions.md says how and what each
+one means). Then:
+
+- **Approved:** send these for dispatch, each with its recommended change and the
+  operator's note, word for word. Dispatch means sending them to the coordinator,
+  asking it to check each one against unmerged PRs, existing tickets and work in
+  flight before it starts anything. Outside a project, give the operator the list.
+- **Ignored:** leave out.
+- **A note without a decision:** answer it in the thread.
+- **Not decided:** name them in one line. Don't send them, and don't hold up the
+  approved ones.
+
+If the operator answers in the thread instead ("send them all"), do that.
 
 Ask separately before you delete anything the run created. Cleanup can't be undone.
 
